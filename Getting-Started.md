@@ -73,11 +73,13 @@ Here are the steps to create your own trade rule:
 * Create a class
 * Ensure the class inherits TradeRule
 * Override the assess method
-* Insert logic into the assess method:
-* * The assess method parameters are the current portfolio and current time.
-* * The assess method returns a trade object (time, instrument, units)
-* * If the assess method returns None then no trade is executed.
-* * In simulations, the assess method is called over time to drive decision making
+
+Now in the assess method:
+* We define the trading logic.
+* Parameters are the current portfolio and current time.
+* We return a trade object (time, instrument, units).
+* We return None when no trade is to be executed.
+* In simulations, 'assess' is called over time to place trades.
 
 ## Step 5: Run a Simulation on the strategy TradeRule_WeekBuy and observe the results.
 
