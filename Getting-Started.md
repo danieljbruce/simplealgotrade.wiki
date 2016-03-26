@@ -35,7 +35,8 @@ Make sure the 'Default Feeds' folder contains at least one excel file with some 
 
 Now that we have read data into our local database called 'simplealgotrade.db' Take a look at the following module called TradeRule_WeekBuy:
 
-`__author__ = 'Daniel'
+```
+__author__ = 'Daniel'
 
 from TradeRule import *
 from ReadValue import *
@@ -57,7 +58,8 @@ class TradeRule_WeekBuy(TradeRule):
             print 'Sell EURUSD at price ', ReadValue('EURUSD', pTime)
             return Trade(pTime, 'EURUSD', -self.units)
             self.units = 0
-        return None`
+        return None
+```
 
 ## Step 5: Run a Simulation on the strategy TradeRule_WeekBuy and observe the results.
 
