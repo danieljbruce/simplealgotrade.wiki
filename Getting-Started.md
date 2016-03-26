@@ -70,10 +70,19 @@ To load the historical data into the database:
 * Run the code in this module.
 * Now there should be a simplealgotrade.db file in [root] directory.
 
-## Step 4: Observe the Trading Strategy TradeRule_WeekBuy.
+## Step 4: Observe an existing trading strategy
 
-So far we read data into our local database called 'simplealgotrade.db'. 
-Now take a look at the following module called _TradeRule_WeekBuy_:
+So far we read data into our local database called 'simplealgotrade.db'.
+
+Now, we will look at the Trading Strategy (or TradeRule) TradeRule_WeekBuy.
+
+This trade rule is an implementation of a trading strategy where:
+* We purchase as much 'EURUSD' as possible at the beginning of every week.
+* We exit this position two days later (Convert back to 'USD').
+
+Remember that each week is a 60*60*24*7 second time period.
+
+Below you can see the code for _TradeRule_WeekBuy_.
 
 ```
 __author__ = 'Daniel'
@@ -100,11 +109,6 @@ class TradeRule_WeekBuy(TradeRule):
             self.units = 0
         return None
 ```
-### What the trade logic says:
-
-This trade rule is an implementation of a trading strategy where:
-* We purchase as much 'EURUSD' as possible at the beginning of every week (60*60*24*7 second time period)
-* We exit this position two days later (Convert back to 'USD')
 
 ### How to build your own trade logic
 
@@ -114,14 +118,50 @@ Here are the steps to create your own trade rule:
 * Override the assess method
 
 Now in the assess method:
-* We define the trading logic.
-* Parameters are the current portfolio and current time.
+* Define the trading logic.
+* Remember the parameters are the current portfolio and current time.
 * We return a trade object (time, instrument, units).
 * We return None when no trade is to be executed.
 * In simulations, 'assess' is called over time to place trades.
 
-## Step 5: Run a Simulation on the strategy TradeRule_WeekBuy and observe the results.
+### Exercise: Create a trade rule
 
-First, notice that it implements
+Follow these steps to create your own trading rule:
+* Copy the _TradeRule_WeekBuy_ module and name the new module something else.
+* Modify the logic to implement your own trading logic.
 
-# 
+## Step 5: Run a Trade Rule Simulation. 
+
+This step explains how to run a simulation for a particular TradeRule.
+
+In this step, we will explain how to run a simulation for _TradeRule_WeekBuy_.
+
+The code we will use from _smoke_test_TradeRule_WeekBuy.py_ is shown below.
+
+```
+__author__ = 'Daniel'
+
+from TradeRule_WeekBuy import TradeRule_WeekBuy
+from Portfolio import *
+
+rule = TradeRule_WeekBuy()
+start_time = 60*60*24*365*115 + 60*60*24*40
+end_time = 60*60*24*365*115 + 60*60*24*340
+time_step = 60*60
+start_portfolio = Portfolio({'__cash__': 2000, 'EURUSD' : 0})
+trades = rule.generate_trades(start_time, end_time, time_step, start_portfolio)
+print(trades)
+positions = rule.generate_positions_from_trades(start_time, end_time, time_step, start_portfolio, trades)
+print(positions)
+```
+
+### Exercise
+
+Follow these steps to run a simulation for _TradeRule_WeekBuy_:
+* Open Python module smoke_test_TradeRule_WeekBuy.py in your IDE.
+* Run the code in this module
+* Observe the results in order to understand what the code is doing.
+
+## Conclusion
+
+I hope that this tutorial made sense to my fellow algotraders. I have found my simplealgotrade project to be a simpler, lighter weight yet more flexible version of pyalgotrade. I hope that readers of this code find it helpful and can suggest contributions to it using 'Issues' in GitHub.
