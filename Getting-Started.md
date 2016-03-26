@@ -33,7 +33,8 @@ Make sure the 'Default Feeds' folder contains at least one excel file with some 
 
 ## Step 4: Observe the Trading Strategy TradeRule_WeekBuy.
 
-Now that we have read data into our local database called 'simplealgotrade.db' Take a look at the following module called TradeRule_WeekBuy:
+So far we read data into our local database called 'simplealgotrade.db'. 
+Now take a look at the following module called _TradeRule_WeekBuy_:
 
 ```
 __author__ = 'Daniel'
@@ -60,6 +61,23 @@ class TradeRule_WeekBuy(TradeRule):
             self.units = 0
         return None
 ```
+### What the trade logic says:
+
+This trade rule is an implementation of a trading strategy where:
+* We purchase as much 'EURUSD' as possible at the beginning of every week (60*60*24*7 second time period)
+* We exit this position two days later (Convert back to 'USD')
+
+### How to build your own trade logic
+
+Here are the steps to create your own trade rule:
+* Create a class
+* Ensure the class inherits TradeRule
+* Override the assess method
+* Insert logic into the assess method:
+** The assess method parameters are the current portfolio and current time.
+** The assess method returns a trade object (time, instrument, units)
+** If the assess method returns None then no trade is executed.
+** In simulations, the assess method is called over time to drive decision making
 
 ## Step 5: Run a Simulation on the strategy TradeRule_WeekBuy and observe the results.
 
