@@ -168,7 +168,7 @@ Follow these steps to run a simulation for _TradeRule_WeekBuy_:
 
 You should see something like the image below in your results.
 
-![](file:///C:/Users/Daniel/Desktop/Capture_results_Trading.PNG)
+![Picture](http://simplealgotradeblog.weebly.com/store/c1/Featured_Products.html)
 
 ## Conclusion
 
