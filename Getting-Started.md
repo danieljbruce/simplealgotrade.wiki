@@ -2,34 +2,66 @@ I was experimenting with the pyalgotrade library, but I quickly realized that it
 
 This page provides a basic tutorial for creating your own trading strategy and running simulations that implement it using this library. I will provide the steps necessary for doing so and it is recommended that you complete each step below on your own machine in order to understand what is going on.
 
-## Step 1: Setup your environment.
+## Step 1: Setup your environment
+
+### Exercise
+
 If you haven't already: 
-* Install Python 2.7
-* Install a Python IDE (I use Pycharm)
-* 'git clone' this repository to a directory on your local machine (I will now refer to this directory as [root])
-* In your Python IDE, open the location where you saved this project ([root]) for development.
+* Install Python 2.7.
+* Install a Python IDE (I use Pycharm).
+* 'git clone' this repository to your computer (Call destination directory [root]).
+* In your Python IDE, open the cloned project.
 
-## Step 2: Prepare historical data to be loaded into the sqlite database.
+## Step 2: Prepare historical data
 
-### General Information:
+### General Information
 
 The Data will be contained inside the 'feeds' folder of the project in Excel files.
 
-### Default Feeds:
+### Default Feeds
 
 In the Default Feeds folder, Excel sheets containing historical data must have three columns. 
 Those columns are 'Entity', 'Time' and 'Value'. 
 Row 1 contains those three headings (Cell A1 is 'Entity', Cell A2 is 'Time', Cell A3 is 'Value').
+
 All other rows contain data:
-* 'Entity' data may (but doesn't have to) pertain to a financial instrument like 'GOOG' or 'EURUSD'.
-* 'Time' is the amount of time in seconds since 00:00:00 January 1st, 1900 UTC (By convention).
-* 'Value' is usually price when corresponding entity refers to a financial instrument (though could be something else).
+* 'Entity' data may (but doesn't have to) pertain to a financial instrument like 'EURUSD'.
+* 'Time' equals time in seconds since 00:00:00 January 1st, 1900 UTC.
+* 'Value' is the price of a financial instrument.
 
-### Task:
+### Other Notes about 'Entity', 'Time' and 'Value'
 
-Make sure the 'Default Feeds' folder contains at least one excel file with some relevant data inside it.
+Facts about 'Entity' in input data feeds:
+* Entity does not necessarily have to be a financial instrument.
+* Entity could be anything that changes over time.
+* Entity could represent a price, day of the week, temperature etc.
+* Entity is always a string.
 
-## Step 3: Load historical data into the database.
+Facts about 'Time' in input data feeds:
+* Time is the time in seconds since 00:00:00 January 1st, 1900 UTC.
+* Time should be a double type
+
+Facts about 'Value' in input data feeds:
+* Value should be a double type.
+* Value in a row where 'Entity' is a financial instrument represents price.
+* Value may
+
+### Other
+
+### Exercise
+
+Make sure the 'Default Feeds' folder contains some relevant data.
+* Ensure 'Default Feeds' has at least one '.csv' file.
+* '.csv' files in 'Default Feeds' have columns 'Entity', 'Time', 'Value'.
+* '.csv' files in 'Default Feeds' contain historical data.
+
+## Step 3: Load historical data
+
+In this step we will be loading the historical data into the database.
+
+The default database is called simplealgotrade.db.
+
+To load the historical data into the database simply
 
 ## Step 4: Observe the Trading Strategy TradeRule_WeekBuy.
 
