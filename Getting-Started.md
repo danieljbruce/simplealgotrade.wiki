@@ -64,7 +64,7 @@ In this step we will be loading historical data into the database.
 
 The default sqlite database is called simplealgotrade.db.
 
-### Exercise
+### Exercise: Loading Historical Data
 
 To load the historical data into the database:
 * Open the smoke_test_ReadValues.py module in your python IDE.
