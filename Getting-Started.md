@@ -80,7 +80,7 @@ This trade rule is an implementation of a trading strategy where:
 * We purchase as much 'EURUSD' as possible at the beginning of every week.
 * We exit this position two days later (Convert back to 'USD').
 
-Remember that each week is a 60*60*24*7 second time period.
+Remember that each week is a 60 x 60 x 24 x 7 second time period.
 
 Below you can see the code for _TradeRule_WeekBuy_.
 
