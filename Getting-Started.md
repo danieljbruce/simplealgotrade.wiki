@@ -13,7 +13,7 @@ Follow these steps to setup your environment:
 * In this tutorial, [root] will refer to the directory on your computer containing the release branch.
 * In your Python IDE, open the cloned project.
 
-## Step 2: Prepare historical data
+## Step 2: Prepare Historical Data
 
 ### General Information
 
@@ -51,7 +51,7 @@ Facts about 'Value' in input data feeds:
 * Value in a row where 'Entity' is a financial instrument represents price.
 * Value may refer to other things like the time of year or temperature.
 
-### Exercise
+### Exercise: Preparing Some Data
 
 Make sure the 'Default Feeds' folder contains some relevant data.
 * Ensure 'Default Feeds' has at least one '.csv' file.
