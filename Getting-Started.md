@@ -20,14 +20,18 @@ The Data will be contained inside the 'feeds' folder of the project in Excel fil
 
 ### Default Feeds
 
-In the Default Feeds folder, Excel sheets containing historical data must have three columns. 
-Those columns are 'Entity', 'Time' and 'Value'. 
-Row 1 contains those three headings (Cell A1 is 'Entity', Cell A2 is 'Time', Cell A3 is 'Value').
+Facts about '\feeds\Default Feeds':
+* In the Default Feeds folder, .csv files contain time series data.
+* In the Default Feeds folder, .csv files have three columns.
+* Those columns are 'Entity', 'Time' and 'Value'. 
+* Row 1 contains those three headings. 
+* So cell A1 is 'Entity', cell A2 is 'Time', cell A3 is 'Value'.
+* All other rows contain the actual data.
 
-All other rows contain data:
+Information about data in 'Default Feeds' .csv files:
 * 'Entity' data may (but doesn't have to) pertain to a financial instrument like 'EURUSD'.
 * 'Time' equals time in seconds since 00:00:00 January 1st, 1900 UTC.
-* 'Value' is the price of a financial instrument.
+* 'Value' is usually the price of a financial instrument.
 
 ### Other Notes about 'Entity', 'Time' and 'Value'
 
@@ -39,29 +43,32 @@ Facts about 'Entity' in input data feeds:
 
 Facts about 'Time' in input data feeds:
 * Time is the time in seconds since 00:00:00 January 1st, 1900 UTC.
-* Time should be a double type
+* Time should be a double type.
 
 Facts about 'Value' in input data feeds:
 * Value should be a double type.
 * Value in a row where 'Entity' is a financial instrument represents price.
-* Value may
-
-### Other
+* Value may refer to other things like the time of year or temperature.
 
 ### Exercise
 
 Make sure the 'Default Feeds' folder contains some relevant data.
 * Ensure 'Default Feeds' has at least one '.csv' file.
 * '.csv' files in 'Default Feeds' have columns 'Entity', 'Time', 'Value'.
-* '.csv' files in 'Default Feeds' contain historical data.
+* '.csv' files in 'Default Feeds' contain some historical data.
 
 ## Step 3: Load historical data
 
-In this step we will be loading the historical data into the database.
+In this step we will be loading historical data into the database.
 
-The default database is called simplealgotrade.db.
+The default sqlite database is called simplealgotrade.db.
 
-To load the historical data into the database simply
+### Exercise
+
+To load the historical data into the database:
+* Open the smoke_test_ReadValues.py module in your python IDE.
+* Run the code in this module.
+* Now there should be a simplealgotrade.db file in [root] directory.
 
 ## Step 4: Observe the Trading Strategy TradeRule_WeekBuy.
 
