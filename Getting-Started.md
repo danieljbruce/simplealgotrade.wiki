@@ -9,7 +9,8 @@ This page provides a basic tutorial for creating your own trading strategy and r
 ### Exercise: Setup Your Environment
 
 Follow these steps to setup your environment: 
-* Install Python 2.7.
+* Install Python 3.4.
+* Install Python Packages (pandas, numpy, copy, scipy, sqlite3, csv)
 * Install a Python IDE (I use Pycharm).
 * 'git clone' the release branch of this repository to your computer.
 * In this tutorial, [root] will refer to the directory on your computer containing the release branch.
@@ -164,6 +165,10 @@ Follow these steps to run a simulation for _TradeRule_WeekBuy_:
 * Open Python module smoke_test_TradeRule_WeekBuy.py in your IDE.
 * Run the code in this module
 * Observe the results in order to understand what the code is doing.
+
+You should see something like the image below in your results.
+
+![](file:///C:/Users/Daniel/Desktop/Capture_results_Trading.PNG)
 
 ## Conclusion
 
