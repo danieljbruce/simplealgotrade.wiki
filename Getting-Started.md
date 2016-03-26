@@ -2,14 +2,15 @@ I was experimenting with the pyalgotrade library, but I quickly realized that it
 
 This page provides a basic tutorial for creating your own trading strategy and running simulations that implement it using this library. I will provide the steps necessary for doing so and it is recommended that you complete each step below on your own machine in order to understand what is going on.
 
-## Step 1: Setup your environment
+## Step 1: Setup Your Environment
 
-### Exercise
+### Exercise: Setup Your Environment
 
-If you haven't already: 
+Follow these steps to setup your environment: 
 * Install Python 2.7.
 * Install a Python IDE (I use Pycharm).
-* 'git clone' this repository to your computer (Call destination directory [root]).
+* 'git clone' the release branch of this repository to your computer.
+* In this tutorial, [root] will refer to the directory on your computer containing the release branch.
 * In your Python IDE, open the cloned project.
 
 ## Step 2: Prepare historical data
