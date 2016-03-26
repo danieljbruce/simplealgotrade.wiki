@@ -1,3 +1,5 @@
+## Introduction
+
 I was experimenting with the pyalgotrade library, but I quickly realized that it didn't offer the flexibility that I needed for my trading strategies. Instead, I decided to build my own library and I think that most people who want to use it for Quantitative Trading research will enjoy the flexibility and simplicity of it.
 
 This page provides a basic tutorial for creating your own trading strategy and running simulations that implement it using this library. I will provide the steps necessary for doing so and it is recommended that you complete each step below on your own machine in order to understand what is going on.
