@@ -2,20 +2,36 @@ I was experimenting with the pyalgotrade library, but I quickly realized that it
 
 This page provides a basic tutorial for creating your own trading strategy and running simulations that implement it using this library. I will provide the steps necessary for doing so and it is recommended that you complete each step below on your own machine in order to understand what is going on.
 
-Step 1: Setup your environment.
+## Step 1: Setup your environment.
 If you haven't already: 
 * Install Python 2.7
 * Install a Python IDE (I use Pycharm)
-* 'git clone' this repository to a directory on your local machine (I will now refer to this directory as <root>)
-* In your Python IDE, open the location where you saved this project (<root>) for development
+* 'git clone' this repository to a directory on your local machine (I will now refer to this directory as [root])
+* In your Python IDE, open the location where you saved this project ([root]) for development.
 
-Step 2: Prepare historical data to be loaded into the sqlite database.
+## Step 2: Prepare historical data to be loaded into the sqlite database.
 
-# Write about how to read data into the program
+### General Information:
 
-Step 3: Load historical data into the database.
+The Data will be contained inside the 'feeds' folder of the project in Excel files.
 
-Step 4: Observe the Trading Strategy TradeRule_WeekBuy.
+### Default Feeds:
+
+In the Default Feeds folder, Excel sheets containing historical data must have three columns. 
+Those columns are 'Entity', 'Time' and 'Value'. 
+Row 1 contains those three headings (Cell A1 is 'Entity', Cell A2 is 'Time', Cell A3 is 'Value').
+All other rows contain data:
+* 'Entity' data may (but doesn't have to) pertain to a financial instrument like 'GOOG' or 'EURUSD'.
+* 'Time' is the amount of time in seconds since 00:00:00 January 1st, 1900 UTC (By convention).
+* 'Value' is usually price when corresponding entity refers to a financial instrument (though could be something else).
+
+### Task:
+
+Make sure the 'Default Feeds' folder contains at least one excel file with some relevant data inside it.
+
+## Step 3: Load historical data into the database.
+
+## Step 4: Observe the Trading Strategy TradeRule_WeekBuy.
 
 Now that we have read data into our local database called 'simplealgotrade.db' Take a look at the following module called TradeRule_WeekBuy:
 
@@ -43,7 +59,7 @@ class TradeRule_WeekBuy(TradeRule):
             self.units = 0
         return None`
 
-Step 5: Run a Simulation on the strategy TradeRule_WeekBuy and observe the results.
+## Step 5: Run a Simulation on the strategy TradeRule_WeekBuy and observe the results.
 
 First, notice that it implements
 
