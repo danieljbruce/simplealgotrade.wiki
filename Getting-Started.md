@@ -20,9 +20,9 @@ The Data will be contained inside the 'feeds' folder of the project in Excel fil
 
 ### Default Feeds
 
-Facts about '\feeds\Default Feeds':
-* In the Default Feeds folder, .csv files contain time series data.
-* In the Default Feeds folder, .csv files have three columns.
+Facts about .csv files in '\feeds\Default Feeds':
+* .csv files contain time series data.
+* .csv files have three columns.
 * Those columns are 'Entity', 'Time' and 'Value'. 
 * Row 1 contains those three headings. 
 * So cell A1 is 'Entity', cell A2 is 'Time', cell A3 is 'Value'.
