@@ -134,7 +134,7 @@ Follow these steps to create your own trading rule:
 * Copy the _TradeRule_WeekBuy_ module and name the new module something else.
 * Modify the logic to implement your own trading logic.
 
-## Step 5: Run a Trade Rule Simulation. 
+## Step 5: Run a Trade Rule Simulation
 
 This step explains how to run a simulation for a particular TradeRule.
 
